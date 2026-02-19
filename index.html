@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Homepage | Yan Liu</title>
+    <style>
+        /* 学术风格 CSS */
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-muted: #555555;
+            --link-color: #0366d6; /* 经典的学术蓝链接色 */
+            --border-color: #e1e4e8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* 使用学术界常用的清晰字体组合 */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        /* 主容器：类似一张白纸卡片 */
+        .academic-card {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 800px;
+            padding: 40px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* 非常克制的阴影 */
+            border-top: 4px solid #24292e; /* 顶部深色强调线 */
+        }
+
+        /* 顶部内容区布局：左图右文 */
+        .profile-container {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        /* 照片样式：微圆角的正统矩形，适合放正装照/学术照 */
+        .avatar-wrapper {
+            flex-shrink: 0;
+        }
+
+        .avatar {
+            width: 160px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        /* 文字信息区 */
+        .info-wrapper {
+            flex-grow: 1;
+        }
+
+        /* 姓名排版 */
+        .name-title {
+            font-family: "Georgia", serif; /* 姓名使用衬线体更显正式 */
+            font-size: 32px;
+            color: #24292e;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .cn-name {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            font-size: 22px;
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        .status {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        /* 信息表格/网格布局 */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            row-gap: 12px;
+            font-size: 15px;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #24292e;
+        }
+
+        .info-value {
+            color: var(--text-muted);
+        }
+
+        .info-value a {
+            color: var(--link-color);
+            text-decoration: none;
+        }
+
+        .info-value a:hover {
+            text-decoration: underline;
+        }
+
+        /* 手机端响应式适配：屏幕变窄时改为上下排列 */
+        @media (max-width: 600px) {
+            .profile-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 20px;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+                row-gap: 8px;
+            }
+            .info-label {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="academic-card">
+        <div class="profile-container">
+            <!-- 左侧：个人学术照 -->
+            <div class="avatar-wrapper">
+                <!-- ⚠️ 请将 avatar.jpg 替换为你的真实照片路径，建议使用宽高比 4:5 的正装/学者照 -->
+                <img src="avatar.jpg" alt="Profile Photo" class="avatar">
+            </div>
+
+            <!-- 右侧：详细信息 -->
+            <div class="info-wrapper">
+                <!-- 姓名区：英文名在前，中文名在后 -->
+                <h1 class="name-title">
+                     Yan Liu <span class="cn-name">(刘彦) </span>
+                </h1>
+                
+                <!-- 头衔 / 一句话身份 -->
+                <p class="status">Undergraduate Student</p>
+
+                <!-- 详细信息网格 -->
+                <div class="info-grid">
+                    <div class="info-label">Gender:</div>
+                    <div class="info-value">Male</div>
+
+                    <div class="info-label">University:</div>
+                    <div class="info-value">Tongji University</div>
+
+                    <div class="info-label">Major:</div>
+                    <div class="info-value">Data Science and Big Data Technology</div>
+
+                    <div class="info-label">Email:</div>
+                    <div class="info-value">
+                        <a href="mailto:y_an@tongji.edu.cn">y_an@tongji.edu.cn</a>
+                    </div>
+
+                    <div class="info-label">Address:</div>
+                    <div class="info-value">
+                        No. 4800, Cao'an Highway,<br>
+                        Jiading District, Shanghai, China<br>
+                        201804
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
